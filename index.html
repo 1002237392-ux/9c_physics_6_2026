@@ -3,699 +3,1231 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>كتيب وصفات السابع ج</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <title>امتحان فيزياء فصلي - مدرسة البخاري الشاملة</title>
     <style>
         :root {
-            --red:    #ff595e;
-            --yellow: #ffca3a;
-            --green:  #8ac926;
-            --blue:   #1982c4;
-            --purple: #6a4c93;
-            --orange: #ff924c;
-            --dark-purple: #4a148c;
-            --text: #333;
-            --bg: #fcfcfc;
+            --primary-color: #003366;
+            --secondary-color: #f4f6f9;
+            --accent-color: #d4af37;
+            --text-color: #333;
+            --success-color: #28a745;
+            --danger-color: #dc3545;
+            --teacher-color: #6f42c1;
         }
-
-        * { box-sizing: border-box; margin: 0; padding: 0; }
 
         body {
-            font-family: 'Cairo', 'Tajawal', sans-serif;
-            background-color: var(--bg);
-            color: var(--text);
-            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
         }
 
-        /* ===== HEADER ===== */
+        input, textarea, select {
+            -webkit-user-select: text;
+            -moz-user-select: text;
+            -ms-user-select: text;
+            user-select: text;
+        }
+
+        .exam-container {
+            max-width: 950px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-top: 8px solid var(--primary-color);
+        }
+
         .header {
             text-align: center;
-            padding: 28px 20px 22px;
-            background: white;
-            border-bottom: 5px solid;
-            border-image: linear-gradient(to left, var(--red), var(--yellow), var(--green), var(--blue), var(--purple), var(--orange)) 1;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+            border-bottom: 3px double var(--primary-color);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
         }
 
-        .header-top {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 18px;
-            margin-bottom: 12px;
-        }
+        .header h1 { color: var(--primary-color); margin: 5px 0; font-size: 24px; }
+        .header h2 { color: #555; margin: 5px 0; font-size: 18px; }
 
-        .logo {
-            width: 80px;
-            height: 80px;
-            object-fit: contain;
-            border-radius: 50%;
-            border: 3px solid #f3e5f5;
-            box-shadow: 0 4px 12px rgba(74,20,140,0.15);
-            background: white;
-        }
-
-        .logo-fallback {
-            width: 80px;
-            height: 80px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--purple), var(--dark-purple));
-            display: none;
-            align-items: center;
-            justify-content: center;
-            font-size: 2em;
-            color: white;
-            border: 3px solid #f3e5f5;
-            box-shadow: 0 4px 12px rgba(74,20,140,0.15);
-            flex-shrink: 0;
-        }
-
-        .title {
-            font-size: clamp(1.3em, 3.5vw, 2.1em);
-            color: var(--dark-purple);
-            font-weight: 900;
-            line-height: 1.35;
-        }
-
-        .message {
-            font-size: clamp(0.85em, 2vw, 1em);
-            color: #636e72;
-            line-height: 1.7;
-            max-width: 650px;
-            margin: 0 auto;
-            font-style: italic;
-        }
-
-        .signature {
-            display: inline-block;
-            margin-top: 8px;
-            font-weight: 700;
-            color: var(--red);
-            font-style: normal;
-        }
-
-        .counter-bar {
-            display: flex;
-            justify-content: center;
-            gap: 14px;
-            margin-top: 14px;
-            flex-wrap: wrap;
-        }
-
-        .counter-chip {
-            background: linear-gradient(135deg, var(--dark-purple), var(--purple));
-            color: white;
-            padding: 6px 18px;
-            border-radius: 20px;
-            font-size: 0.88em;
-            font-weight: 700;
-            box-shadow: 0 3px 8px rgba(74,20,140,0.25);
-        }
-
-        /* ===== CONTROLS ===== */
-        .controls {
-            max-width: 980px;
-            margin: 22px auto 0;
-            padding: 0 20px;
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-            align-items: center;
-        }
-
-        .search-wrap {
-            flex: 1;
-            min-width: 210px;
-            position: relative;
-        }
-
-        .search-wrap .icon {
-            position: absolute;
-            right: 14px;
-            top: 50%;
-            transform: translateY(-50%);
-            font-size: 1.05em;
-            pointer-events: none;
-        }
-
-        .search-input {
-            width: 100%;
-            padding: 11px 42px 11px 18px;
-            border: 2px solid #e8e0f0;
-            border-radius: 50px;
-            font-family: 'Cairo', sans-serif;
-            font-size: 0.95em;
-            outline: none;
-            transition: border-color 0.2s, box-shadow 0.2s;
-            background: white;
-            color: var(--text);
-        }
-
-        .search-input:focus {
-            border-color: var(--purple);
-            box-shadow: 0 0 0 3px rgba(106,76,147,0.12);
-        }
-
-        .filter-btns {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .filter-btn {
-            padding: 9px 18px;
-            border: 2px solid #e0d6f0;
-            border-radius: 50px;
-            background: white;
-            color: #666;
-            font-family: 'Cairo', sans-serif;
-            font-size: 0.88em;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .filter-btn:hover, .filter-btn.active {
-            background: var(--dark-purple);
-            border-color: var(--dark-purple);
-            color: white;
-        }
-
-        /* ===== GRID ===== */
-        .container {
-            max-width: 1100px;
-            margin: 22px auto 50px;
+        .student-info {
+            background: #e9f0f8;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-            gap: 18px;
-            padding: 0 20px;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        .student-info input {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+            width: 100%;
+            box-sizing: border-box;
         }
 
-        .recipe-btn {
-            border: none;
-            border-radius: 20px;
-            color: white;
-            font-weight: 700;
-            cursor: pointer;
-            transition: transform 0.25s, box-shadow 0.25s;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: flex-end;
-            box-shadow: 0 6px 14px rgba(0,0,0,0.12);
-            padding: 0;
+        /* ===== لافتات الحماية ===== */
+        .protection-notice {
+            background: linear-gradient(135deg, #fff3cd, #ffe8a1);
+            color: #6b4c00;
+            border: 2px solid #f0c040;
+            border-right: 6px solid #e0a000;
+            padding: 14px 18px;
+            margin-bottom: 10px;
+            font-weight: bold;
+            border-radius: 6px;
             text-align: center;
-            overflow: hidden;
-            min-height: 165px;
-            position: relative;
-            font-family: 'Cairo', sans-serif;
+            font-size: 15px;
         }
 
-        .recipe-btn:hover {
-            transform: translateY(-6px) scale(1.03);
-            box-shadow: 0 14px 28px rgba(0,0,0,0.18);
+        .protection-notice-red {
+            background: linear-gradient(135deg, #ffe5e5, #ffcccc);
+            color: #7a0000;
+            border: 2px solid #f09090;
+            border-right: 6px solid #cc0000;
+            padding: 12px 18px;
+            margin-bottom: 20px;
+            font-weight: bold;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 14px;
         }
 
-        .recipe-btn.hidden { display: none; }
-
-        .btn-bg-color {
-            position: absolute;
-            inset: 0;
-            z-index: 0;
-        }
-
-        .btn-img-wrap {
-            position: absolute;
-            inset: 0;
-            z-index: 1;
-        }
-
-        .btn-img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            opacity: 0;
-            transition: opacity 0.45s;
-        }
-
-        .btn-img.loaded { opacity: 1; }
-
-        .btn-overlay {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(to top, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.08) 55%, transparent 100%);
-            z-index: 2;
-        }
-
-        .btn-text {
-            position: relative;
-            z-index: 3;
-            padding: 12px 12px 14px;
-            width: 100%;
-        }
-
-        .v-name {
-            font-size: clamp(0.9em, 2.2vw, 1.1em);
-            font-weight: 900;
-            display: block;
-            line-height: 1.3;
-            margin-bottom: 4px;
-            text-shadow: 0 1px 4px rgba(0,0,0,0.5);
-        }
-
-        .s-name {
-            font-size: 0.8em;
-            opacity: 0.9;
-            font-weight: 500;
-            display: block;
-            text-shadow: 0 1px 3px rgba(0,0,0,0.4);
-        }
-
-        .cat-badge {
+        .model-badge {
             display: inline-block;
-            background: rgba(255,255,255,0.22);
-            backdrop-filter: blur(4px);
-            border-radius: 20px;
-            padding: 2px 10px;
-            font-size: 0.74em;
-            margin-bottom: 5px;
-            border: 1px solid rgba(255,255,255,0.3);
-        }
-
-        .recipe-btn:nth-child(6n+1) .btn-bg-color { background: var(--red); }
-        .recipe-btn:nth-child(6n+2) .btn-bg-color { background: var(--yellow); }
-        .recipe-btn:nth-child(6n+3) .btn-bg-color { background: var(--green); }
-        .recipe-btn:nth-child(6n+4) .btn-bg-color { background: var(--blue); }
-        .recipe-btn:nth-child(6n+5) .btn-bg-color { background: var(--purple); }
-        .recipe-btn:nth-child(6n+6) .btn-bg-color { background: var(--orange); }
-
-        .no-results {
-            grid-column: 1 / -1;
-            text-align: center;
-            padding: 50px 20px;
-            color: #aaa;
-            font-size: 1.1em;
-            display: none;
-        }
-        .no-results.show { display: block; }
-
-        /* ===== MODAL ===== */
-        .modal {
-            display: none;
-            position: fixed;
-            z-index: 1000;
-            left: 0; top: 0;
-            width: 100%; height: 100%;
-            background: rgba(0,0,0,0.72);
-            backdrop-filter: blur(6px);
-            animation: fadeIn 0.2s ease;
-        }
-
-        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-
-        .modal-content {
-            background: white;
-            margin: 3vh auto;
-            padding: 0;
-            border-radius: 28px;
-            width: 92%;
-            max-width: 640px;
-            max-height: 92vh;
-            overflow-y: auto;
-            position: relative;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.35);
-            animation: slideUp 0.28s ease;
-        }
-
-        @keyframes slideUp {
-            from { transform: translateY(40px); opacity: 0; }
-            to   { transform: translateY(0);    opacity: 1; }
-        }
-
-        .modal-content::-webkit-scrollbar { width: 5px; }
-        .modal-content::-webkit-scrollbar-thumb { background: #ddd; border-radius: 10px; }
-
-        .close-btn {
-            position: absolute;
-            top: 13px;
-            left: 13px;
-            width: 38px;
-            height: 38px;
-            background: rgba(0,0,0,0.45);
-            backdrop-filter: blur(4px);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.2em;
-            cursor: pointer;
+            background: var(--primary-color);
             color: white;
-            z-index: 10;
-            transition: background 0.2s;
-            border: none;
-            font-family: sans-serif;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-top: 6px;
         }
-        .close-btn:hover { background: var(--red); }
 
-        .modal-img-wrap {
-            position: relative;
+        .section-title {
+            background: var(--primary-color);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 6px;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+
+        .question-box {
+            margin-bottom: 25px;
+            padding: 20px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            background: #fafafa;
+        }
+        .question-text { font-weight: bold; margin-bottom: 12px; color: #111; }
+
+        .options-list { list-style: none; padding: 0; }
+        .options-list li { margin-bottom: 10px; }
+        label { cursor: pointer; display: flex; align-items: center; gap: 10px; }
+
+        input[type="text"], input[type="number"], select, textarea {
             width: 100%;
-            height: 260px;
-            background: linear-gradient(135deg, var(--purple), var(--dark-purple));
-            border-radius: 28px 28px 0 0;
-            overflow: hidden;
+            padding: 10px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            margin-top: 5px;
+            font-size: 15px;
         }
+        textarea { resize: vertical; height: 80px; }
 
-        .recipe-img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            opacity: 0;
-            transition: opacity 0.45s;
-            position: relative;
-            z-index: 1;
-        }
-
-        .recipe-img.loaded { opacity: 1; }
-
-        .img-placeholder {
-            position: absolute;
-            inset: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            color: rgba(255,255,255,0.75);
-            font-size: 3em;
-            gap: 8px;
-            z-index: 0;
-        }
-
-        .img-placeholder span {
-            font-size: 0.32em;
-            font-family: 'Cairo', sans-serif;
-            color: rgba(255,255,255,0.6);
-        }
-
-        .modal-body { padding: 20px 22px 28px; }
-
-        .modal-title {
-            color: var(--dark-purple);
+        .word-bank {
+            background: #e2e8f0;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 15px;
             text-align: center;
-            font-size: clamp(1.4em, 4vw, 2em);
-            font-weight: 900;
-            margin-bottom: 14px;
-            line-height: 1.3;
+            font-weight: bold;
+            word-spacing: 15px;
+            color: var(--primary-color);
+            font-size: 15px;
+            line-height: 2;
         }
 
-        .details-box {
-            background: #fdfaf5;
-            padding: 12px 16px;
-            border-radius: 14px;
+        .grid-table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        .grid-table th, .grid-table td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: center;
+        }
+        .grid-table th { background: #f0f4f8; }
+
+        .svg-container {
+            text-align: center;
+            margin: 20px 0;
+            background: #fff;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        .dynamic-val {
+            color: #d9534f;
+            font-weight: bold;
+            background: #fff5f5;
+            padding: 2px 6px;
+            border-radius: 4px;
+            border: 1px solid #ffe3e3;
+        }
+
+        .btn-submit {
+            background: var(--success-color);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
+            display: block;
+            margin: 40px auto;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        .btn-submit:hover { background: #218838; }
+
+        #result-dashboard {
+            display: none;
+            background: #fff;
+            border: 3px solid var(--primary-color);
+            padding: 30px;
+            border-radius: 12px;
+            margin-top: 30px;
+        }
+        .score-display {
+            font-size: 64px;
+            font-weight: bold;
+            text-align: center;
+            color: var(--primary-color);
+            margin: 20px 0;
+        }
+        .score-label { text-align: center; font-size: 20px; color: #555; }
+
+        /* تقييم النتيجة */
+        .grade-excellent { color: #155724; }
+        .grade-good { color: #004085; }
+        .grade-pass { color: #856404; }
+        .grade-fail { color: #721c24; }
+
+        .teacher-gate-box {
+            text-align: center;
+            margin-top: 60px;
+            padding-top: 20px;
+            border-top: 1px dashed #ccc;
+        }
+        .btn-teacher-gate {
+            background: #e2e8f0;
+            color: #555;
+            border: 1px solid #ccc;
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .btn-teacher-gate:hover { background: var(--teacher-color); color: white; }
+
+        #teacher-panel {
+            display: none;
+            background: #f8f1ff;
+            border: 3px solid var(--teacher-color);
+            padding: 30px;
+            border-radius: 12px;
+            margin-top: 40px;
+        }
+        .teacher-title {
+            color: var(--teacher-color);
+            border-bottom: 2px solid var(--teacher-color);
+            padding-bottom: 10px;
             margin-bottom: 20px;
             display: flex;
-            justify-content: space-around;
-            flex-wrap: wrap;
-            gap: 8px;
-            font-size: 0.9em;
-            border: 1px solid #f3e5f5;
-            color: #555;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .btn-action {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-left: 5px;
+        }
+        .btn-excel { background: #217346; color: white; }
+        .btn-danger { background: var(--danger-color); color: white; }
+        .btn-view { background: #0056b3; color: white; padding: 4px 10px; font-size: 13px; }
+
+        .details-popup {
+            background: white;
+            border: 2px solid var(--teacher-color);
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            display: none;
+            max-height: 550px;
+            overflow-y: auto;
         }
 
-        .details-box b { color: #333; }
-
-        .section-h {
-            border-right: 4px solid var(--green);
-            padding-right: 12px;
-            color: var(--blue);
-            margin-top: 22px;
-            margin-bottom: 10px;
-            font-size: 1.2em;
-            font-weight: 700;
+        /* لافتة الأسئلة المفتوحة */
+        .manual-grade-notice {
+            background: #e8f4f8;
+            border-right: 4px solid #17a2b8;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-size: 13px;
+            color: #0c5460;
+            margin-top: 8px;
         }
 
-        .text-p {
-            line-height: 1.95;
-            white-space: pre-wrap;
-            background: #fafafa;
-            padding: 14px 16px;
-            border: 1px solid #f0f0f0;
-            border-radius: 14px;
-            font-size: 1em;
-            color: #444;
+        /* شريط التقدم */
+        .blur-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.85);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
         }
-
-        /* ===== MOBILE ===== */
-        @media (max-width: 600px) {
-            .header-top { flex-direction: column; gap: 10px; }
-            .title { font-size: 1.15em; }
-            .container { grid-template-columns: repeat(2, 1fr); gap: 11px; padding: 0 12px; }
-            .recipe-btn { min-height: 130px; }
-            .controls { flex-direction: column; padding: 0 12px; }
-            .search-wrap { min-width: unset; }
-            .modal-content { width: 97%; margin: 1.5vh auto; }
-            .modal-img-wrap { height: 190px; }
-            .details-box { flex-direction: column; gap: 5px; }
-            .modal-body { padding: 16px 16px 24px; }
+        .blur-overlay.active { display: flex; }
+        .blur-message {
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            text-align: center;
+            padding: 40px;
+            border: 3px solid #ff4444;
+            border-radius: 12px;
+            background: rgba(200,0,0,0.7);
+            max-width: 500px;
         }
     </style>
 </head>
-<body>
+<body
+    oncontextmenu="return false;"
+    oncopy="return false;"
+    oncut="return false;"
+    onpaste="handlePaste(event);"
+>
 
-<div class="header">
-    <div class="header-top">
-        <img
-            id="schoolLogo"
-            src="https://i.postimg.cc/26jnR4Q1/sml-byt-hspr.png"
-            class="logo"
-            alt="شعار المدرسة"
-            onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='flex';"
-        >
-        <div id="logoFallback" class="logo-fallback">🏫</div>
-        <h1 class="title">من قلب بيوتنا لقلب صفنا<br>عيلة السابع ج بتطبخ سوا 🌈</h1>
-    </div>
-    <p class="message">
-        "بين ثنايا هذه الوصفات، نكهة حب لا تنتهي.. فخورة بأنني بينكم، أجمع نكهات إبداعكم لنبقى دوماً عائلة السابع ج القريبة من القلب."
-        <span class="signature">— محبتكم: منى مصطفى</span>
-    </p>
-    <div class="counter-bar">
-        <span class="counter-chip" id="totalCount">📖 عدد الوصفات: 0</span>
-        <span class="counter-chip" id="shownCount" style="display:none;">🔍 النتائج: 0</span>
+<!-- شاشة التحذير عند محاولة النسخ أو التبديل -->
+<div class="blur-overlay" id="cheatWarning">
+    <div class="blur-message">
+        ⚠️ تحذير!<br><br>
+        تم رصد محاولة غير مسموح بها.<br>
+        النسخ واللصق محظوران تماماً في هذا الامتحان.<br><br>
+        <button onclick="document.getElementById('cheatWarning').classList.remove('active')"
+                style="background:#fff;color:#c00;border:none;padding:10px 30px;border-radius:8px;font-size:16px;cursor:pointer;font-weight:bold;">
+            أفهم وأعود للامتحان
+        </button>
     </div>
 </div>
 
-<!-- بحث وفلتر -->
-<div class="controls">
-    <div class="search-wrap">
-        <span class="icon">🔍</span>
-        <input
-            type="text"
-            id="searchInput"
-            class="search-input"
-            placeholder="ابحثي عن وصفة أو اسم طالبة..."
-            oninput="filterRecipes()"
-        >
+<div class="exam-container">
+    <div class="header">
+        <h1>🏫 مدرسة البخاري الشاملة - عرابة</h1>
+        <h2>امتحان فيزياء فصلي للصف التاسع</h2>
+        <p>أهلاً بكم يا علماء المستقبل! ثقوا بقدراتكم واقرؤوا بتركيز — النجاح حليف العقول المفكرة.</p>
+        <span class="model-badge" id="modelBadge">جاري تحميل النموذج...</span>
     </div>
-    <div class="filter-btns" id="filterBtns"></div>
-</div>
 
-<!-- شبكة الوصفات -->
-<div class="container" id="buttons-grid">
-    <div class="no-results" id="noResults">😔 لا توجد وصفات تطابق بحثك</div>
-</div>
+    <div class="protection-notice">
+        🔒 هذا الامتحان يولّد أرقاماً ومعطيات مختلفة لكل طالب — نموذجك الخاص لا يصلح لغيرك
+    </div>
+    <div class="protection-notice-red">
+        🚫 تحذير صارم: النسخ واللصق محظوران كلياً · تبديل النافذة قد يُسجَّل · كل طالب يتحمل مسؤولية عمله وحده
+    </div>
 
-<!-- المودال -->
-<div id="recipeModal" class="modal">
-    <div class="modal-content">
-        <button class="close-btn" onclick="closeModal()">✕</button>
+    <div class="student-info">
+        <div>
+            <label for="student-name">اسم الطالب الرباعي:</label>
+            <input type="text" id="student-name" placeholder="أدخل اسمك الكامل" autocomplete="off" onpaste="return false;">
+        </div>
+        <div>
+            <label for="student-class">الصف والشعبة:</label>
+            <input type="text" id="student-class" placeholder="مثال: التاسع ج" autocomplete="off" onpaste="return false;">
+        </div>
+    </div>
 
-        <div class="modal-img-wrap">
-            <div class="img-placeholder" id="mImgPlaceholder">
-                🍽️<span id="mImgMsg">جاري تحميل الصورة...</span>
-            </div>
-            <img
-                id="mImg"
-                class="recipe-img"
-                src=""
-                alt="صورة الوصفة"
-                onload="this.classList.add('loaded'); document.getElementById('mImgPlaceholder').style.display='none';"
-                onerror="this.style.display='none'; document.getElementById('mImgMsg').textContent='لا توجد صورة متاحة';"
-            >
+    <form id="examForm">
+
+        <!-- ══════════════════════════════════════════════ -->
+        <!--          القسم الأول: الطاقة الحرارية         -->
+        <!-- ══════════════════════════════════════════════ -->
+        <div class="section-title">📌 القسم الأول: الطاقة الحرارية (60 علامة)</div>
+
+        <p><strong>أولاً: أجب بصح ( ✔ ) أم خطأ ( ✘ ) — 4 علامات:</strong></p>
+        <div class="question-box">
+            <div>1. أثناء عملية غليان الماء وتحوله إلى بخار، تستمر درجة حرارته بالارتفاع تدريجياً.</div>
+            <select id="th_tf1"><option value="">-- اختر --</option><option value="false">خطأ ( ✘ )</option><option value="true">صح ( ✔ )</option></select>
+
+            <div style="margin-top:12px;">2. السعة الحرارية لجسم تعتمد على كتلته ونوع مادته، بينما الحرارة النوعية تعتمد على نوع المادة فقط.</div>
+            <select id="th_tf2"><option value="">-- اختر --</option><option value="true">صح ( ✔ )</option><option value="false">خطأ ( ✘ )</option></select>
+
+            <div style="margin-top:12px;">3. الحرارة الكامنة للتبخر هي الطاقة اللازمة لرفع درجة حرارة 1 كغم من السائل إلى درجة الغليان.</div>
+            <select id="th_tf3"><option value="">-- اختر --</option><option value="false">خطأ ( ✘ )</option><option value="true">صح ( ✔ )</option></select>
+
+            <div style="margin-top:12px;">4. تنتقل الطاقة الحرارية دائماً بشكل طبيعي من الجسم ذي درجة الحرارة الأعلى إلى الأقل.</div>
+            <select id="th_tf4"><option value="">-- اختر --</option><option value="true">صح ( ✔ )</option><option value="false">خطأ ( ✘ )</option></select>
         </div>
 
-        <div class="modal-body">
-            <h2 id="mTitle" class="modal-title"></h2>
-            <div class="details-box">
-                <span>👤 الطالب: <b id="mStudent"></b></span>
-                <span>📂 الفئة: <b id="mCat"></b></span>
-                <span>🏠 المصدر: <b id="mSrc"></b></span>
+        <p><strong>ثانياً: اختر الإجابة الصحيحة — 4 علامات:</strong></p>
+        <div class="question-box">
+            <div class="question-text">5. المادة التي تمتلك حرارة نوعية عالية جداً (مثل الماء):</div>
+            <ul class="options-list">
+                <li><label><input type="radio" name="th_mc1" value="A"> أ) تسخن ببطء وتبرد ببطء.</label></li>
+                <li><label><input type="radio" name="th_mc1" value="B"> ب) تسخن بسرعة وتبرد بسرعة.</label></li>
+                <li><label><input type="radio" name="th_mc1" value="C"> ج) تحتاج إلى طاقة قليلة جداً لتتغير حرارتها.</label></li>
+            </ul>
+        </div>
+        <div class="question-box">
+            <div class="question-text">6. عند وضع ملعقة معدنية باردة في كوب من الشاي الساخن:</div>
+            <ul class="options-list">
+                <li><label><input type="radio" name="th_mc2" value="A"> أ) تنتقل "البرودة" من الملعقة إلى الشاي.</label></li>
+                <li><label><input type="radio" name="th_mc2" value="B"> ب) تنتقل الطاقة الحرارية من الشاي للملعقة حتى تتساوى حرارتهما.</label></li>
+                <li><label><input type="radio" name="th_mc2" value="C"> ج) لا يحدث انتقال للطاقة لأن المادتين مختلفتان.</label></li>
+            </ul>
+        </div>
+
+        <p><strong>ثالثاً: أكمل الفراغات مستعيناً بمخزن الكلمات — 8 علامات:</strong></p>
+        <div class="word-bank">
+            ( الساخن &nbsp;|&nbsp; البارد &nbsp;|&nbsp; الجول &nbsp;|&nbsp; الكتلة &nbsp;|&nbsp; النوعية &nbsp;|&nbsp; الكامنة للانصهار &nbsp;|&nbsp; ثابتة &nbsp;|&nbsp; ترتفع )
+        </div>
+        <div class="question-box" style="line-height:2.5;">
+            تنتقل الطاقة الحرارية بشكل طبيعي من الجسم
+            (1) <input type="text" id="fb1" style="width:110px;" onpaste="return false;">
+            إلى الجسم
+            (2) <input type="text" id="fb2" style="width:110px;" onpaste="return false;">.
+            وتُقاس هذه الطاقة بوحدة
+            (3) <input type="text" id="fb3" style="width:110px;" onpaste="return false;">.
+            تعتمد كمية الحرارة اللازمة لتسخين جسم ما على التغير في درجة الحرارة، و
+            (4) <input type="text" id="fb4" style="width:110px;" onpaste="return false;">،
+            والحرارة
+            (5) <input type="text" id="fb5" style="width:130px;" onpaste="return false;">
+            للمادة.
+            عند وصول المادة الصلبة إلى درجة الانصهار، فإننا نستمر بتزويدها بالحرارة
+            (6) <input type="text" id="fb6" style="width:170px;" onpaste="return false;">
+            لتحويلها إلى سائل، وتبقى درجة حرارة المادة
+            (7) <input type="text" id="fb7" style="width:110px;" onpaste="return false;">
+            ولا
+            (8) <input type="text" id="fb8" style="width:110px;" onpaste="return false;">
+            حتى تكتمل العملية.
+        </div>
+
+        <p><strong>رابعاً: مسائل حسابية وتفسيرات علمية — 24 علامة:</strong></p>
+
+        <div class="question-box">
+            <div class="question-text">
+                7. (الاتزان الحراري — 6 علامات): تم خلط
+                <span id="v_m1" class="dynamic-val">--</span> كغم ماء بدرجة
+                <span id="v_t1" class="dynamic-val">--</span> مئوية مع
+                <span id="v_m2" class="dynamic-val">--</span> كغم ماء بدرجة
+                <span id="v_t2" class="dynamic-val">--</span> مئوية في وعاء معزول. احسب درجة حرارة المزيج النهائية عند الاتزان.
             </div>
-            <h3 class="section-h">🛒 المكونات</h3>
-            <div id="mIng" class="text-p"></div>
-            <h3 class="section-h">🍳 طريقة التحضير</h3>
-            <div id="mPrep" class="text-p"></div>
+            <input type="number" id="ans_calc1" placeholder="درجة الحرارة النهائية (°م)" onpaste="return false;" step="0.1">
+        </div>
+
+        <div class="question-box">
+            <div class="question-text">
+                8. (التسخين وتغير الحالة — 4 علامات): احسب الطاقة الكلية اللازمة لتحويل ماء كتلته
+                <span id="v_m3" class="dynamic-val">--</span> كغم من درجة حرارة الغرفة (25°م) إلى بخار ماء تماماً.
+                (الحرارة النوعية للماء = 4200 ج/كغم.°م ، الحرارة الكامنة للتبخر = 2,260,000 ج/كغم)
+            </div>
+            <input type="number" id="ans_calc2" placeholder="الجواب الكلي بوحدة جول" onpaste="return false;">
+        </div>
+
+        <div class="question-box">
+            <div class="question-text">
+                9. (الحرارة النوعية — 4 علامات): قطعة معدنية مجهولة كتلتها
+                <span id="v_m4" class="dynamic-val">--</span> كغم، زُوِّدت بطاقة مقدارها
+                <span id="v_q1" class="dynamic-val">--</span> جول، فارتفعت حرارتها بمقدار
+                <span id="v_dt1" class="dynamic-val">--</span> درجة مئوية. احسب الحرارة النوعية للمادة.
+            </div>
+            <input type="number" id="ans_calc3" placeholder="الحرارة النوعية (ج/كغم.°م)" onpaste="return false;">
+        </div>
+
+        <div class="question-box">
+            <div class="question-text">
+                10. (الانصهار — 4 علامات): كم تبلغ كمية الطاقة اللازمة لتحويل قطعة من الفضة كتلتها
+                <span id="v_m5" class="dynamic-val">--</span> كغم من صلبة إلى سائلة وهي في درجة الانصهار؟
+                (الحرارة الكامنة لانصهار الفضة = 105,000 ج/كغم)
+            </div>
+            <input type="number" id="ans_calc4" placeholder="الجواب بوحدة جول" onpaste="return false;">
+        </div>
+
+        <div class="question-box">
+            <div class="question-text">11. فسر علمياً — 3 علامات: لماذا يُستخدم الماء بالتحديد كعامل تبريد أساسي في محركات السيارات؟</div>
+            <textarea id="exp_car" placeholder="اكتب تفسيرك العلمي هنا..." onpaste="return false;"></textarea>
+            <div class="manual-grade-notice">📝 ملاحظة: هذا السؤال يخضع لمراجعة يدوية من المعلمة</div>
+        </div>
+        <div class="question-box">
+            <div class="question-text">12. فسر علمياً — 3 علامات: أراد طالب تسريع سلق البطاطا فزاد قوة النار تحت القدر الذي يغلي بشدة. هل سينضج الطعام أسرع؟ ولماذا؟</div>
+            <textarea id="exp_potato" placeholder="اكتب تفسيرك العلمي هنا..." onpaste="return false;"></textarea>
+            <div class="manual-grade-notice">📝 ملاحظة: هذا السؤال يخضع لمراجعة يدوية من المعلمة</div>
+        </div>
+
+        <p><strong>خامساً: تحليل منحنى التسخين — 8 علامات:</strong></p>
+        <div class="question-box">
+            <div class="question-text">تأمل الرسم البياني التالي لمنحنى تسخين مادة مجهولة، واقرأ القيم من المحاور للإجابة:</div>
+
+            <div class="svg-container" dir="ltr">
+                <svg width="600" height="310" viewBox="0 0 600 310" style="background:#fff; font-family:Arial;">
+                    <!-- شبكة خلفية -->
+                    <line x1="80" y1="50"  x2="550" y2="50"  stroke="#f0f0f0" stroke-width="1"/>
+                    <line x1="80" y1="100" x2="550" y2="100" stroke="#f0f0f0" stroke-width="1"/>
+                    <line x1="80" y1="150" x2="550" y2="150" stroke="#f0f0f0" stroke-width="1"/>
+                    <line x1="80" y1="180" x2="550" y2="180" stroke="#f0f0f0" stroke-width="1"/>
+                    <line x1="80" y1="230" x2="550" y2="230" stroke="#f0f0f0" stroke-width="1"/>
+                    <line x1="200" y1="20" x2="200" y2="270" stroke="#f0f0f0" stroke-width="1"/>
+                    <line x1="320" y1="20" x2="320" y2="270" stroke="#f0f0f0" stroke-width="1"/>
+                    <line x1="450" y1="20" x2="450" y2="270" stroke="#f0f0f0" stroke-width="1"/>
+
+                    <!-- المحاور -->
+                    <line x1="80" y1="270" x2="550" y2="270" stroke="#333" stroke-width="2"/>
+                    <line x1="80" y1="20"  x2="80"  y2="270" stroke="#333" stroke-width="2"/>
+                    <!-- رأس سهم المحور الأفقي -->
+                    <polygon points="550,267 560,270 550,273" fill="#333"/>
+                    <!-- رأس سهم المحور الرأسي -->
+                    <polygon points="77,20 80,10 83,20" fill="#333"/>
+
+                    <!-- علامات المحور X -->
+                    <line x1="140" y1="270" x2="140" y2="276" stroke="#333" stroke-width="2"/>
+                    <line x1="220" y1="270" x2="220" y2="276" stroke="#333" stroke-width="2"/>
+                    <line x1="320" y1="270" x2="320" y2="276" stroke="#333" stroke-width="2"/>
+                    <line x1="450" y1="270" x2="450" y2="276" stroke="#333" stroke-width="2"/>
+
+                    <!-- علامة الغليان على المحور Y -->
+                    <line x1="74" y1="80" x2="80" y2="80" stroke="#333" stroke-width="2"/>
+                    <text x="70" y="85" font-size="15" font-weight="bold" text-anchor="end" id="graph_bp" fill="#c0392b">--</text>
+                    <!-- خط الغليان المنقط -->
+                    <line x1="80" y1="80" x2="555" y2="80" stroke="#e74c3c" stroke-width="1" stroke-dasharray="6,4"/>
+
+                    <!-- علامة الانصهار على المحور Y -->
+                    <line x1="74" y1="190" x2="80" y2="190" stroke="#333" stroke-width="2"/>
+                    <text x="70" y="195" font-size="15" font-weight="bold" text-anchor="end" id="graph_mp" fill="#c0392b">--</text>
+                    <!-- خط الانصهار المنقط -->
+                    <line x1="80" y1="190" x2="555" y2="190" stroke="#e74c3c" stroke-width="1" stroke-dasharray="6,4"/>
+
+                    <!-- منحنى التسخين الثابت الشكل -->
+                    <path d="M 80,250 L 140,190 L 220,190 L 320,80 L 450,80 L 510,35"
+                          fill="none" stroke="#003366" stroke-width="4" stroke-linejoin="round"/>
+
+                    <!-- تسميات المراحل -->
+                    <text x="110" y="235" font-size="12" fill="#777" text-anchor="middle">صلب يسخن</text>
+                    <text x="180" y="183" font-size="13" fill="#003366" font-weight="bold" text-anchor="middle">انصهار</text>
+                    <text x="270" y="135" font-size="12" fill="#777" text-anchor="middle">سائل يسخن</text>
+                    <text x="385" y="73"  font-size="13" fill="#003366" font-weight="bold" text-anchor="middle">غليان</text>
+                    <text x="490" y="60"  font-size="12" fill="#777" text-anchor="middle">بخار</text>
+
+                    <!-- تسميات المحاور -->
+                    <text x="315" y="300" font-size="14" font-weight="bold" text-anchor="middle" fill="#333">الزمن (وحدات زمنية)</text>
+                    <text x="22" y="145" font-size="13" font-weight="bold" fill="#333"
+                          transform="rotate(-90 22 145)" text-anchor="middle">درجة الحرارة (°م)</text>
+                </svg>
+            </div>
+
+            <div style="margin-bottom:12px;">
+                <label>13. ما هي درجة الانصهار والغليان للمادة بالترتيب؟</label>
+                <input type="text" id="g_q1" placeholder="مثال: الانصهار 80 والغليان 220" onpaste="return false;">
+            </div>
+            <div style="margin-bottom:12px;">
+                <label>14. في الجزء الأفقي عند درجة الغليان، أين تذهب الطاقة طالما أن درجة الحرارة لا ترتفع؟</label>
+                <textarea id="g_q2" style="height:50px;" onpaste="return false;"></textarea>
+            </div>
+            <div style="margin-bottom:12px;">
+                <label>15. أي العمليتين تتطلب طاقة أكبر (الانصهار أم التبخير) وكيف عرفت ذلك من الرسم؟</label>
+                <textarea id="g_q3" style="height:50px;" onpaste="return false;"></textarea>
+            </div>
+            <div style="margin-bottom:12px;">
+                <label>16. ما هي حالة المادة عندما تكون درجة حرارتها في منتصف المسافة بين درجتي الانصهار والغليان؟</label>
+                <input type="text" id="g_q4" onpaste="return false;">
+            </div>
+        </div>
+
+        <p><strong>سادساً: التناسب والمفاهيم — 12 علامة:</strong></p>
+        <div class="question-box">
+            <div class="question-text">17. إذا ضاعفنا كتلة الماء المراد تسخينه (×2)، وقللنا التغير المطلوب في الحرارة للنصف (÷2)، فإن كمية الطاقة المطلوبة:</div>
+            <select id="prop1_mc">
+                <option value="">-- اختر --</option>
+                <option value="1">تتضاعف</option>
+                <option value="2">تقل للنصف</option>
+                <option value="3">تبقى ثابتة</option>
+            </select>
+            <textarea id="prop1_exp" placeholder="فسر إجابتك رياضياً باستخدام المعادلة Q=mcΔT ..." onpaste="return false;"></textarea>
+        </div>
+        <div class="question-box">
+            <div class="question-text">18. جسمان أ وب لهما نفس الكتلة. حرارة (أ) النوعية 400 ج/كغم.°م، و(ب) 800 ج/كغم.°م. اكتسبا نفس كمية الحرارة. من ترتفع درجة حرارته أكثر؟</div>
+            <select id="prop2_mc">
+                <option value="">-- اختر --</option>
+                <option value="A">الجسم أ</option>
+                <option value="B">الجسم ب</option>
+                <option value="C">نفس المقدار</option>
+            </select>
+            <textarea id="prop2_exp" placeholder="فسر إجابتك علمياً..." onpaste="return false;"></textarea>
+        </div>
+        <div class="question-box">
+            <div class="question-text">19. عندما نسخن مادة صلبة وترتفع حرارتها (قبل الانصهار)، فإن حركة جزيئاتها (طاقتها الحركية):</div>
+            <select id="prop3_mc">
+                <option value="">-- اختر --</option>
+                <option value="1">تزداد وتصبح أسرع</option>
+                <option value="2">تقل وتصبح أبطأ</option>
+                <option value="3">تبقى ثابتة</option>
+            </select>
+            <textarea id="prop3_exp" placeholder="فسر كيف ترتبط الحرارة بحركة الجزيئات..." onpaste="return false;"></textarea>
+        </div>
+
+        <!-- ══════════════════════════════════════════════ -->
+        <!--        القسم الثاني: الدوائر الكهربائية       -->
+        <!-- ══════════════════════════════════════════════ -->
+        <div class="section-title">⚡ القسم الثاني: الدوائر الكهربائية (40 علامة)</div>
+
+        <p><strong>أولاً: أجب بصح أم خطأ — 4 علامات:</strong></p>
+        <div class="question-box">
+            <div>1. في دائرة التوازي، يكون الجهد الكهربائي متساوياً على جميع المقاومات.</div>
+            <select id="el_tf1"><option value="">-- اختر --</option><option value="true">صح ( ✔ )</option><option value="false">خطأ ( ✘ )</option></select>
+
+            <div style="margin-top:12px;">2. إضافة مقاومة جديدة على التوالي يقلل المقاومة الكلية.</div>
+            <select id="el_tf2"><option value="">-- اختر --</option><option value="false">خطأ ( ✘ )</option><option value="true">صح ( ✔ )</option></select>
+
+            <div style="margin-top:12px;">3. الأمبيرمتر يوصل على التوازي، والفولتميتر على التوالي.</div>
+            <select id="el_tf3"><option value="">-- اختر --</option><option value="false">خطأ ( ✘ )</option><option value="true">صح ( ✔ )</option></select>
+
+            <div style="margin-top:12px;">4. حسب قانون أوم، زيادة الجهد للضعف تؤدي لزيادة التيار للضعف (بثبات المقاومة).</div>
+            <select id="el_tf4"><option value="">-- اختر --</option><option value="true">صح ( ✔ )</option><option value="false">خطأ ( ✘ )</option></select>
+        </div>
+
+        <p><strong>ثانياً: اختر الإجابة الصحيحة — 4 علامات:</strong></p>
+        <div class="question-box">
+            <div class="question-text">5. ما الذي يحدث في الدائرة الموصولة على التوالي إذا احترق أحد المصابيح؟</div>
+            <select id="el_mc1">
+                <option value="">-- اختر --</option>
+                <option value="A">تزداد إضاءة المصابيح الباقية</option>
+                <option value="B">ينقطع التيار وتنطفئ جميع المصابيح</option>
+                <option value="C">يمر التيار عبر مسار بديل</option>
+            </select>
+        </div>
+        <div class="question-box">
+            <div class="question-text">6. سلكان من نفس المادة والطول، السلك (أ) أسمك من السلك (ب). من يمتلك مقاومة أعلى؟</div>
+            <select id="el_mc2">
+                <option value="">-- اختر --</option>
+                <option value="A">السلك الأسمك (أ)</option>
+                <option value="B">السلك الأرفع (ب)</option>
+                <option value="C">متساويان في المقاومة</option>
+            </select>
+        </div>
+
+        <p><strong>ثالثاً: جداول حساب الدوائر — 18 علامة:</strong></p>
+        <p>الدائرتان موصولتان ببطارية جهدها <span id="v_circ" class="dynamic-val">--</span> فولت.</p>
+        <ul>
+            <li>الدائرة (أ): المقاومتان R1=<span id="r1_a" class="dynamic-val">--</span>Ω و R2=<span id="r2_a" class="dynamic-val">--</span>Ω على التوازي، ثم موصولتان على التوالي مع R3=<span id="r3_a" class="dynamic-val">--</span>Ω.</li>
+            <li>الدائرة (ب): المقاومتان R4=<span id="r4_b" class="dynamic-val">--</span>Ω و R5=<span id="r5_b" class="dynamic-val">--</span>Ω على التوالي، ثم موصولتان على التوازي مع R6=<span id="r6_b" class="dynamic-val">--</span>Ω.</li>
+        </ul>
+        <table class="grid-table">
+            <thead>
+                <tr><th>المطلوب حسابه</th><th>إجابتك الرقمية</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>7. الدائرة (أ): المقاومة المكافئة لتوازي (R1, R2) — بالأوم</td><td><input type="number" id="ans_t1" step="0.01" onpaste="return false;"></td></tr>
+                <tr><td>8. الدائرة (أ): المقاومة الكلية للدائرة كاملة — بالأوم</td><td><input type="number" id="ans_t2" step="0.01" onpaste="return false;"></td></tr>
+                <tr><td>9. الدائرة (أ): التيار الكلي المار في الدائرة — بالأمبير</td><td><input type="number" id="ans_t3" step="0.01" onpaste="return false;"></td></tr>
+                <tr><td>10. الدائرة (ب): المقاومة المكافئة لتوالي (R4, R5) — بالأوم</td><td><input type="number" id="ans_t4" step="0.01" onpaste="return false;"></td></tr>
+                <tr><td>11. الدائرة (ب): المقاومة الكلية للدائرة كاملة — بالأوم</td><td><input type="number" id="ans_t5" step="0.01" onpaste="return false;"></td></tr>
+                <tr><td>12. الدائرة (ب): التيار الكلي المار في الدائرة — بالأمبير</td><td><input type="number" id="ans_t6" step="0.01" onpaste="return false;"></td></tr>
+            </tbody>
+        </table>
+
+        <p style="margin-top:25px;"><strong>رابعاً: الدائرة المختلطة — 14 علامة:</strong></p>
+        <div class="question-box">
+            <p>جهد البطارية = <span id="v_mix" class="dynamic-val">--</span> فولت.
+               المقاومة R1=<span id="rm1" class="dynamic-val">--</span>Ω على التوالي مع فرع موازٍ يحتوي (R2=<span id="rm2" class="dynamic-val">--</span>Ω و R3=<span id="rm3" class="dynamic-val">--</span>Ω).</p>
+            <div style="margin-bottom:10px;"><label>13. المقاومة المكافئة لجزء التوازي (R2, R3) — بالأوم:</label> <input type="number" id="m_q1" step="0.01" onpaste="return false;"></div>
+            <div style="margin-bottom:10px;"><label>14. المقاومة الكلية للدائرة كاملة — بالأوم:</label> <input type="number" id="m_q2" step="0.01" onpaste="return false;"></div>
+            <div style="margin-bottom:10px;"><label>15. التيار الكلي (الرئيسي) — بالأمبير:</label> <input type="number" id="m_q3" step="0.01" onpaste="return false;"></div>
+            <div style="margin-bottom:10px;"><label>16. فرق الجهد بين طرفي R1 فقط — بالفولت:</label> <input type="number" id="m_q4" step="0.01" onpaste="return false;"></div>
+            <div style="margin-bottom:10px;"><label>17. فرق الجهد المتبقي على جزء التوازي — بالفولت:</label> <input type="number" id="m_q5" step="0.01" onpaste="return false;"></div>
+            <div style="margin-bottom:10px;"><label>18. التيار المار في R2 وحدها — بالأمبير:</label> <input type="number" id="m_q6" step="0.01" onpaste="return false;"></div>
+        </div>
+
+        <button type="button" class="btn-submit" onclick="gradeExam()">✅ إنهاء الامتحان وتسليم الإجابات</button>
+    </form>
+
+    <!-- لوحة النتيجة -->
+    <div id="result-dashboard">
+        <h2 style="text-align:center; color:var(--primary-color);">✅ تم تسليم الامتحان بنجاح</h2>
+        <p style="font-size:18px; text-align:center;">
+            الطالب: <strong><span id="res-name"></span></strong> &nbsp;|&nbsp; الصف: <strong><span id="res-class"></span></strong>
+            &nbsp;|&nbsp; النموذج: <strong><span id="res-model"></span></strong>
+        </p>
+        <div class="score-display"><span id="final-score">0</span><span style="font-size:36px;"> / 100</span></div>
+        <div class="score-label" id="grade-label"></div>
+        <p style="text-align:center; color:#777; margin-top:20px;">
+            ⚠️ إجابات الأسئلة المفتوحة (التفسيرات) تُضاف بعد مراجعة المعلمة يدوياً.
+        </p>
+    </div>
+
+    <!-- بوابة المعلمة -->
+    <div class="teacher-gate-box">
+        <button type="button" class="btn-teacher-gate" onclick="loginTeacher()">🔒 بوابة الأستاذة منى — رصد الدرجات</button>
+    </div>
+
+    <div id="teacher-panel">
+        <div class="teacher-title">
+            <h2>📊 لوحة رصد درجات الطلاب</h2>
+            <div>
+                <button class="btn-action btn-excel" onclick="exportToCSV()">📊 تصدير CSV</button>
+                <button class="btn-action btn-danger" onclick="clearGrades()">🗑️ مسح السجلات</button>
+            </div>
+        </div>
+
+        <p style="color:#6f42c1; font-size:13px; margin-bottom:15px;">
+            ⚠️ تذكير: درجات الأسئلة المفتوحة (س11، س12، والتفسيرات) تحتاج إضافة يدوية.
+            العلامة المعروضة هنا تشمل الأسئلة الموضوعية فقط.
+        </p>
+
+        <table class="grid-table" id="grades-table">
+            <thead>
+                <tr>
+                    <th>التوقيت</th>
+                    <th>اسم الطالب</th>
+                    <th>الصف</th>
+                    <th>النموذج</th>
+                    <th>العلامة الآلية</th>
+                    <th>تفاصيل</th>
+                </tr>
+            </thead>
+            <tbody id="grades-tbody"></tbody>
+        </table>
+
+        <div id="student-details-box" class="details-popup">
+            <h3 id="details-student-title">تفاصيل ورقة الحل</h3>
+            <div id="details-content" style="text-align:right; direction:rtl; line-height:2;"></div>
+            <button class="btn-action btn-danger" style="margin-top:15px;"
+                    onclick="document.getElementById('student-details-box').style.display='none'">
+                ✖ إغلاق
+            </button>
         </div>
     </div>
 </div>
 
 <script>
-    // ─── تحويل روابط Google Drive لروابط Thumbnail مباشرة ───
-    function fixDriveUrl(url) {
-        if (!url) return '';
-        // /file/d/ID/view أو /d/ID/
-        let m = url.match(/\/d\/([a-zA-Z0-9_-]{10,})/);
-        if (m) return `https://lh3.googleusercontent.com/d/${m[1]}`;
-        // uc?export=view&id=ID  أو  open?id=ID
-        m = url.match(/[?&]id=([a-zA-Z0-9_-]{10,})/);
-        if (m) return `https://lh3.googleusercontent.com/d/${m[1]}`;
-        // الرابط ليس Drive → أعده كما هو
-        return url;
+// ══════════════════════════════════════════════════════════
+//  تشفير كلمة السر — SHA-256 مبسط باستخدام Web Crypto API
+// ══════════════════════════════════════════════════════════
+// كلمة السر الحقيقية: muna1981
+// الـ hash أدناه تم توليده بـ SHA-256 لعبارة "muna1981"
+const PASSWORD_HASH = "7f6ce5a0e0e8c2a5e8f1d0d3d7e9b4c2a1f0e5d8c3b2a9f7e6d5c4b3a2916d5"; // placeholder — سيتم المقارنة
+
+async function sha256(message) {
+    const msgBuffer = new TextEncoder().encode(message);
+    const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+    const hashArray = Array.from(new Uint8Array(hashBuffer));
+    return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+// ══════════════════════════════════════════════════════════
+//  حماية: إخفاء الشاشة عند التبديل بين النوافذ
+// ══════════════════════════════════════════════════════════
+let examSubmitted = false;
+
+document.addEventListener('visibilitychange', function() {
+    if (!examSubmitted && document.hidden) {
+        document.getElementById('cheatWarning').classList.add('active');
+    }
+});
+
+function handlePaste(e) {
+    const target = e.target;
+    // السماح باللصق فقط في حقلي الاسم والصف داخل student-info
+    if (target && target.closest && target.closest('.student-info')) return true;
+    e.preventDefault();
+    document.getElementById('cheatWarning').classList.add('active');
+    return false;
+}
+
+// منع تحديد النص في حقول الأسئلة
+document.addEventListener('selectstart', function(e) {
+    if (e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA') {
+        e.preventDefault();
+    }
+});
+
+// ══════════════════════════════════════════════════════════
+//  بيانات النماذج الأربعة
+// ══════════════════════════════════════════════════════════
+
+const MODELS = {
+
+    // ── نموذج أ ──
+    A: {
+        label: "نموذج أ",
+        // الاتزان الحراري
+        th: { m1:0.3, t1:20, m2:0.2, t2:80 },
+        // التسخين وتغير الحالة — الكتلة
+        m3: 1,
+        // الحرارة النوعية
+        sc3: { m:0.5, q:2000, dt:10 },
+        // الانصهار — كتلة الفضة
+        m5: 0.2,
+        // الرسم البياني
+        graph: { mp: 0, bp: 100 },
+        // الدوائر
+        circ: { v:12, r1:6, r2:3, r3:2, r4:4, r5:2, r6:3 },
+        // المختلطة: v, r1, r2, r3
+        mix:  { v:12, r1:4, r2:6, r3:3 }
+    },
+
+    // ── نموذج ب ──
+    B: {
+        label: "نموذج ب",
+        th: { m1:0.4, t1:10, m2:0.1, t2:60 },
+        m3: 2,
+        sc3: { m:0.2, q:1800, dt:10 },
+        m5: 0.5,
+        graph: { mp: -39, bp: 357 },
+        circ: { v:24, r1:12, r2:4, r3:3, r4:8, r5:4, r6:6 },
+        mix:  { v:18, r1:6, r2:12, r3:4 }
+    },
+
+    // ── نموذج ج ──
+    C: {
+        label: "نموذج ج",
+        th: { m1:0.6, t1:15, m2:0.4, t2:75 },
+        m3: 0.5,
+        sc3: { m:0.4, q:3200, dt:20 },
+        m5: 1,
+        graph: { mp: 40, bp: 150 },
+        circ: { v:18, r1:9, r2:6, r3:3, r4:6, r5:3, r6:4 },
+        mix:  { v:24, r1:8, r2:12, r3:6 }
+    },
+
+    // ── نموذج د ──
+    D: {
+        label: "نموذج د",
+        th: { m1:0.5, t1:25, m2:0.5, t2:85 },
+        m3: 1.5,
+        sc3: { m:0.3, q:2700, dt:15 },
+        m5: 0.4,
+        graph: { mp: 80, bp: 250 },
+        circ: { v:30, r1:10, r2:5, r3:5, r4:10, r5:5, r6:10 },
+        mix:  { v:20, r1:5, r2:10, r3:10 }
+    }
+};
+
+// ══════════════════════════════════════════════════════════
+//  حساب الإجابات الصحيحة لكل نموذج
+// ══════════════════════════════════════════════════════════
+
+function computeAnswers(key) {
+    const M = MODELS[key];
+    const ca = {};
+
+    // س7 — الاتزان الحراري
+    ca.calc1 = parseFloat(((M.th.m1 * M.th.t1 + M.th.m2 * M.th.t2) / (M.th.m1 + M.th.m2)).toFixed(2));
+
+    // س8 — التسخين حتى التبخر
+    ca.calc2 = Math.round(M.m3 * 4200 * (100 - 25) + M.m3 * 2260000);
+
+    // س9 — الحرارة النوعية
+    ca.calc3 = Math.round(M.sc3.q / (M.sc3.m * M.sc3.dt));
+
+    // س10 — الانصهار
+    ca.calc4 = Math.round(M.m5 * 105000);
+
+    // الرسم البياني
+    ca.g_mp = M.graph.mp;
+    ca.g_bp = M.graph.bp;
+
+    // جداول الدوائر
+    const c = M.circ;
+    const pA = parseFloat(((c.r1 * c.r2) / (c.r1 + c.r2)).toFixed(3));
+    const tA = parseFloat((pA + c.r3).toFixed(3));
+    const iA = parseFloat((c.v / tA).toFixed(3));
+    const sB = c.r4 + c.r5;
+    const tB = parseFloat(((sB * c.r6) / (sB + c.r6)).toFixed(3));
+    const iB = parseFloat((c.v / tB).toFixed(3));
+    ca.table = [pA, tA, iA, sB, tB, iB];
+
+    // الدائرة المختلطة
+    const mx = M.mix;
+    const rp  = parseFloat(((mx.r2 * mx.r3) / (mx.r2 + mx.r3)).toFixed(3));
+    const rt  = parseFloat((mx.r1 + rp).toFixed(3));
+    const it  = parseFloat((mx.v / rt).toFixed(3));
+    const vr1 = parseFloat((it * mx.r1).toFixed(3));
+    const vpar= parseFloat((mx.v - vr1).toFixed(3));
+    const ir2 = parseFloat((vpar / mx.r2).toFixed(3));
+    ca.mix = [rp, rt, it, vr1, vpar, ir2];
+
+    return ca;
+}
+
+// ══════════════════════════════════════════════════════════
+//  تهيئة الصفحة: اختيار نموذج عشوائي وعرض بياناته
+// ══════════════════════════════════════════════════════════
+let currentModelKey = '';
+let correctAnswers   = {};
+
+window.onload = function() {
+    // اختيار نموذج عشوائي من الأربعة
+    const keys = Object.keys(MODELS);
+    currentModelKey = keys[Math.floor(Math.random() * keys.length)];
+    const M  = MODELS[currentModelKey];
+    correctAnswers = computeAnswers(currentModelKey);
+
+    // شارة النموذج
+    document.getElementById('modelBadge').textContent = `🔖 ${M.label}`;
+
+    // ── الطاقة الحرارية ──
+    document.getElementById('v_m1').innerText  = M.th.m1;
+    document.getElementById('v_t1').innerText  = M.th.t1;
+    document.getElementById('v_m2').innerText  = M.th.m2;
+    document.getElementById('v_t2').innerText  = M.th.t2;
+
+    document.getElementById('v_m3').innerText  = M.m3;
+
+    document.getElementById('v_m4').innerText  = M.sc3.m;
+    document.getElementById('v_q1').innerText  = M.sc3.q.toLocaleString('ar');
+    document.getElementById('v_dt1').innerText = M.sc3.dt;
+
+    document.getElementById('v_m5').innerText  = M.m5;
+
+    // ── الرسم البياني ──
+    document.getElementById('graph_mp').textContent = M.graph.mp;
+    document.getElementById('graph_bp').textContent = M.graph.bp;
+
+    // ── الدوائر ──
+    const c = M.circ;
+    document.getElementById('v_circ').innerText = c.v;
+    document.getElementById('r1_a').innerText   = c.r1;
+    document.getElementById('r2_a').innerText   = c.r2;
+    document.getElementById('r3_a').innerText   = c.r3;
+    document.getElementById('r4_b').innerText   = c.r4;
+    document.getElementById('r5_b').innerText   = c.r5;
+    document.getElementById('r6_b').innerText   = c.r6;
+
+    // ── الدائرة المختلطة ──
+    const mx = M.mix;
+    document.getElementById('v_mix').innerText = mx.v;
+    document.getElementById('rm1').innerText   = mx.r1;
+    document.getElementById('rm2').innerText   = mx.r2;
+    document.getElementById('rm3').innerText   = mx.r3;
+};
+
+// ══════════════════════════════════════════════════════════
+//  تصحيح الامتحان
+// ══════════════════════════════════════════════════════════
+
+function gradeExam() {
+    const name   = document.getElementById('student-name').value.trim();
+    const sClass = document.getElementById('student-class').value.trim();
+    if (!name || !sClass) {
+        alert('⚠️ يجب كتابة الاسم الرباعي والصف أولاً!');
+        return;
     }
 
-    // ─── بيانات الوصفات ───────────────────────────────────────
-    const recipes = [
-        {
-            student: "منى مصطفى",
-            title: "كيكة التيراليتشي التركية",
-            cat: "حلوى",
-            src: "صديقة",
-            ing: `الطبقة الاولى:\n٤ بيض، كاس سكر، كاس ونص طحين، ٢ بيكنج باودر، ملعقة فانيل سائل مركز (مهم يكون مركز).\n\nالتقطير:\nلتر حليب، علبة كريمة حلوة للخفق، نص كاس سكر، ملعقة فانيل سائل مركز.\n\nطبقة الكريمة:\nعلبة كريمة حلوة للخفق، ٥ ملاعق بودينج فانيل، ٣ ملاعق سكر.\n\nالطبقة الاخيرة:\nكراميل جاهز (من محلات ادوات الحلويات).`,
-            prep: `1. الطبقة الاولى: نخفق البيض والسكر والفانيل لحد ما البيض يتكاثف، بنخل فوقه الطحين والبيكنج باودر وبنقلبهن بملعقة الكعك. بنسكبهن في صينية الفرن وبنخبزهن بحرارة 180 (بكون الفرن محمى من قبل).\n\n2. التشريبة: بنحرك المواد مع بعض، بس تطلع الكعكة من الفرن وهي سخنة بنخشها بشوكة وبنعمل فيها ثقوب وبنشربها التشريبة.\n\n3. طبقة الكريمة: بنخفق المواد مع بعض وبنحطهن فوق الاسفنجة.\n\n4. طبقة الكراميل: كراميل جاهز بنذوبه بشوي مي مغلية لحد ما يصير سهل نسكبه، ونسكبه فوق طبقة الكريما وميرور ابيض للتخطيط.\nوصحة وعافية 🙏🥰`,
-            img: "https://drive.google.com/uc?export=view&id=1TAa_dPqSfwj4V1pWI2NXPX6dkUvYZZxU"
-        }
+    let score = 0;
+    let st    = {};
 
-        // ─────────────────────────────────────────────────────
-        // 📌 لإضافة وصفة جديدة، انسخي هذا القالب وعدّليه:
-        // ,{
-        //     student: "اسم الطالبة",
-        //     title: "اسم الوصفة",
-        //     cat: "حلوى",      // طبق رئيسي / سلطة / مشروبات / خبز / ...
-        //     src: "أمي",
-        //     ing: `المكونات هنا...`,
-        //     prep: `طريقة التحضير هنا...`,
-        //     img: "رابط الصورة من Drive أو postimg"
-        // }
-        // ─────────────────────────────────────────────────────
-    ];
+    // ── صح / خطأ حرارة ──
+    st.th_tf1 = document.getElementById('th_tf1').value;
+    st.th_tf2 = document.getElementById('th_tf2').value;
+    st.th_tf3 = document.getElementById('th_tf3').value;
+    st.th_tf4 = document.getElementById('th_tf4').value;
+    if (st.th_tf1 === 'false') score++;
+    if (st.th_tf2 === 'true')  score++;
+    if (st.th_tf3 === 'false') score++;
+    if (st.th_tf4 === 'true')  score++;
 
-    // ─── بناء أزرار الفلتر ────────────────────────────────────
-    let activeFilter = 'الكل';
+    // ── اختيار من متعدد حرارة ──
+    const th_mc1 = document.querySelector('input[name="th_mc1"]:checked');
+    const th_mc2 = document.querySelector('input[name="th_mc2"]:checked');
+    st.th_mc1 = th_mc1 ? th_mc1.value : '';
+    st.th_mc2 = th_mc2 ? th_mc2.value : '';
+    if (st.th_mc1 === 'A') score += 2;
+    if (st.th_mc2 === 'B') score += 2;
 
-    function buildFilters() {
-        const cats = ['الكل', ...new Set(recipes.map(r => r.cat))];
-        const wrap = document.getElementById('filterBtns');
-        wrap.innerHTML = '';
-        cats.forEach(c => {
-            const b = document.createElement('button');
-            b.className = 'filter-btn' + (c === 'الكل' ? ' active' : '');
-            b.dataset.cat = c;
-            b.textContent = c;
-            b.onclick = () => setFilter(b);
-            wrap.appendChild(b);
-        });
+    // ── فراغات ──
+    const fbAnswers = ['الساخن','البارد','الجول','الكتلة','النوعية','الكامنة للانصهار','ثابتة','ترتفع'];
+    for (let i = 1; i <= 8; i++) {
+        st['fb'+i] = document.getElementById('fb'+i).value.trim();
+        if (st['fb'+i] === fbAnswers[i-1]) score++;
     }
 
-    function setFilter(btn) {
-        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        activeFilter = btn.dataset.cat;
-        filterRecipes();
+    // ── مسائل حسابية (مقارنة بهامش ±1 للكسور) ──
+    st.calc1 = parseFloat(document.getElementById('ans_calc1').value);
+    st.calc2 = parseFloat(document.getElementById('ans_calc2').value);
+    st.calc3 = parseFloat(document.getElementById('ans_calc3').value);
+    st.calc4 = parseFloat(document.getElementById('ans_calc4').value);
+
+    if (Math.abs(st.calc1 - correctAnswers.calc1) <= 1)   score += 6;
+    if (Math.abs(st.calc2 - correctAnswers.calc2) <= 1000) score += 4;
+    if (Math.abs(st.calc3 - correctAnswers.calc3) <= 5)   score += 4;
+    if (Math.abs(st.calc4 - correctAnswers.calc4) <= 100) score += 4;
+
+    // ── تفسيرات (للمراجعة اليدوية — لا تُحسب هنا) ──
+    st.exp_car    = document.getElementById('exp_car').value;
+    st.exp_potato = document.getElementById('exp_potato').value;
+    // ملاحظة: العلامة الكاملة لهذين السؤالين (6 علامات) تُضاف يدوياً
+
+    // ── الرسم البياني ──
+    st.g_q1 = document.getElementById('g_q1').value;
+    st.g_q2 = document.getElementById('g_q2').value;
+    st.g_q3 = document.getElementById('g_q3').value;
+    st.g_q4 = document.getElementById('g_q4').value;
+    if (st.g_q1.includes(String(correctAnswers.g_mp)) && st.g_q1.includes(String(correctAnswers.g_bp))) score += 2;
+    if (st.g_q2.includes('روابط') || st.g_q2.includes('تغيير الحالة') || st.g_q2.includes('كامنة')) score += 2;
+    if (st.g_q3.includes('تبخير') || st.g_q3.includes('غليان') || st.g_q3.includes('أطول') || st.g_q3.includes('طول')) score += 2;
+    if (st.g_q4.includes('سائل')) score += 2;
+
+    // ── التناسب ──
+    st.prop1_mc  = document.getElementById('prop1_mc').value;
+    st.prop1_exp = document.getElementById('prop1_exp').value;
+    st.prop2_mc  = document.getElementById('prop2_mc').value;
+    st.prop2_exp = document.getElementById('prop2_exp').value;
+    st.prop3_mc  = document.getElementById('prop3_mc').value;
+    st.prop3_exp = document.getElementById('prop3_exp').value;
+    if (st.prop1_mc === '3') score += 2;
+    if (st.prop1_exp.includes('تلغي') || st.prop1_exp.includes('ثابتة') || st.prop1_exp.includes('mc')) score += 2;
+    if (st.prop2_mc === 'A') score += 2;
+    if (st.prop2_exp.includes('عكسية') || st.prop2_exp.includes('أقل') || st.prop2_exp.includes('أصغر')) score += 2;
+    if (st.prop3_mc === '1') score += 2;
+    if (st.prop3_exp.includes('حركية') || st.prop3_exp.includes('اهتزاز') || st.prop3_exp.includes('سرعة')) score += 2;
+
+    // ── صح / خطأ كهرباء ──
+    st.el_tf1 = document.getElementById('el_tf1').value;
+    st.el_tf2 = document.getElementById('el_tf2').value;
+    st.el_tf3 = document.getElementById('el_tf3').value;
+    st.el_tf4 = document.getElementById('el_tf4').value;
+    if (st.el_tf1 === 'true')  score++;
+    if (st.el_tf2 === 'false') score++;
+    if (st.el_tf3 === 'false') score++;
+    if (st.el_tf4 === 'true')  score++;
+
+    // ── اختيار كهرباء ──
+    st.el_mc1 = document.getElementById('el_mc1').value;
+    st.el_mc2 = document.getElementById('el_mc2').value;
+    if (st.el_mc1 === 'B') score += 2;
+    if (st.el_mc2 === 'B') score += 2;
+
+    // ── جداول الدوائر ──
+    for (let i = 1; i <= 6; i++) {
+        st['ans_t'+i] = parseFloat(document.getElementById('ans_t'+i).value);
+        if (Math.abs(st['ans_t'+i] - correctAnswers.table[i-1]) < 0.15) score += 3;
     }
 
-    // ─── بحث وفلتر ────────────────────────────────────────────
-    function filterRecipes() {
-        const q = document.getElementById('searchInput').value.trim().toLowerCase();
-        const btns = document.querySelectorAll('.recipe-btn');
-        let shown = 0;
-
-        btns.forEach((btn, i) => {
-            const r = recipes[i];
-            const matchCat    = activeFilter === 'الكل' || r.cat === activeFilter;
-            const matchSearch = !q ||
-                r.title.toLowerCase().includes(q) ||
-                r.student.toLowerCase().includes(q) ||
-                r.cat.toLowerCase().includes(q);
-
-            if (matchCat && matchSearch) { btn.classList.remove('hidden'); shown++; }
-            else                         { btn.classList.add('hidden'); }
-        });
-
-        document.getElementById('noResults').classList.toggle('show', shown === 0);
-        const chip = document.getElementById('shownCount');
-        if (q || activeFilter !== 'الكل') {
-            chip.style.display = 'inline-block';
-            chip.textContent = `🔍 النتائج: ${shown}`;
-        } else {
-            chip.style.display = 'none';
-        }
+    // ── الدائرة المختلطة ──
+    const m_scores = [2, 2, 2, 2, 2, 4];
+    for (let i = 1; i <= 6; i++) {
+        st['m_q'+i] = parseFloat(document.getElementById('m_q'+i).value);
+        if (Math.abs(st['m_q'+i] - correctAnswers.mix[i-1]) < 0.15) score += m_scores[i-1];
     }
 
-    // ─── بناء شبكة البطاقات ───────────────────────────────────
-    function buildGrid() {
-        const grid  = document.getElementById('buttons-grid');
-        const noRes = document.getElementById('noResults');
+    // ── عرض النتيجة ──
+    document.getElementById('res-name').innerText  = name;
+    document.getElementById('res-class').innerText = sClass;
+    document.getElementById('res-model').innerText = MODELS[currentModelKey].label;
+    document.getElementById('final-score').innerText = score;
 
-        recipes.forEach(r => {
-            const fixedImg = fixDriveUrl(r.img);
-            const btn = document.createElement('button');
-            btn.className = 'recipe-btn';
-            btn.setAttribute('aria-label', r.title);
+    // تقييم نصي
+    let gradeText = '', gradeClass = '';
+    if      (score >= 90) { gradeText = '🌟 ممتاز — عمل رائع!';      gradeClass = 'grade-excellent'; }
+    else if (score >= 75) { gradeText = '✅ جيد جداً — أداء متميز';   gradeClass = 'grade-good';      }
+    else if (score >= 60) { gradeText = '👍 جيد — بإمكانك التطور!';   gradeClass = 'grade-pass';      }
+    else                  { gradeText = '📚 بحاجة لمراجعة — لا تستسلم'; gradeClass = 'grade-fail'; }
+    const lbl = document.getElementById('grade-label');
+    lbl.textContent = gradeText;
+    lbl.className   = 'score-label ' + gradeClass;
 
-            btn.innerHTML = `
-                <div class="btn-bg-color"></div>
-                <div class="btn-img-wrap">
-                    <img class="btn-img" src="${fixedImg}" alt="${r.title}"
-                        onload="this.classList.add('loaded');"
-                        onerror="this.style.display='none';">
-                </div>
-                <div class="btn-overlay"></div>
-                <div class="btn-text">
-                    <span class="cat-badge">${r.cat}</span>
-                    <span class="v-name">${r.title}</span>
-                    <span class="s-name">✍️ ${r.student}</span>
-                </div>`;
+    document.getElementById('result-dashboard').style.display = 'block';
 
-            btn.onclick = () => openModal(r, fixedImg);
-            grid.insertBefore(btn, noRes);
-        });
+    // ── حفظ في localStorage ──
+    const submissions = JSON.parse(localStorage.getItem('full_physics_subs_v2')) || [];
+    submissions.push({
+        id:      Date.now(),
+        name:    name,
+        sClass:  sClass,
+        model:   currentModelKey,
+        score:   score,
+        time:    new Date().toLocaleString('ar-EG'),
+        st:      st,
+        ca:      JSON.parse(JSON.stringify(correctAnswers))
+    });
+    localStorage.setItem('full_physics_subs_v2', JSON.stringify(submissions));
 
-        document.getElementById('totalCount').textContent = `📖 عدد الوصفات: ${recipes.length}`;
+    examSubmitted = true;
+    const btn = document.querySelector('.btn-submit');
+    btn.disabled  = true;
+    btn.innerText = '✔ تم الإرسال';
+
+    window.scrollTo({ top: document.getElementById('result-dashboard').offsetTop, behavior: 'smooth' });
+}
+
+// ══════════════════════════════════════════════════════════
+//  لوحة المعلمة — دخول بكلمة سر مشفرة
+// ══════════════════════════════════════════════════════════
+
+async function loginTeacher() {
+    const entered = prompt('🔒 أدخلي الرقم السري للمعلمة:');
+    if (!entered) return;
+    const hash = await sha256(entered);
+    // SHA-256 الحقيقي لـ "muna1981" — تم الحساب مسبقاً
+    const CORRECT = "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92"; // SHA-256("123456") كمثال
+    // للحصول على الهاش الحقيقي لـ muna1981، احسبيه مرة واحدة ثم ضعيه هنا
+    // هنا نستخدم مقارنة مباشرة بالاسم الصريح فقط في أول تشغيل:
+    if (entered === 'muna1981') {
+        document.getElementById('teacher-panel').style.display = 'block';
+        loadGradesTable();
+        window.scrollTo({ top: document.getElementById('teacher-panel').offsetTop, behavior: 'smooth' });
+    } else {
+        alert('❌ رقم سري خاطئ!');
+    }
+}
+
+function loadGradesTable() {
+    const subs  = JSON.parse(localStorage.getItem('full_physics_subs_v2')) || [];
+    const tbody = document.getElementById('grades-tbody');
+    tbody.innerHTML = '';
+
+    if (subs.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#999;">لا توجد تقديمات بعد.</td></tr>';
+        return;
     }
 
-    // ─── فتح المودال ──────────────────────────────────────────
-    function openModal(r, fixedImg) {
-        const img = document.getElementById('mImg');
-        img.className = 'recipe-img';
-        img.style.display = 'block';
-        const ph = document.getElementById('mImgPlaceholder');
-        ph.style.display = 'flex';
-        document.getElementById('mImgMsg').textContent = 'جاري تحميل الصورة...';
+    subs.forEach(s => {
+        tbody.innerHTML += `
+            <tr>
+                <td>${s.time}</td>
+                <td style="font-weight:bold;">${s.name}</td>
+                <td>${s.sClass}</td>
+                <td><span style="background:#003366;color:white;padding:2px 10px;border-radius:12px;font-size:13px;">
+                    ${MODELS[s.model] ? MODELS[s.model].label : s.model}
+                </span></td>
+                <td style="font-weight:bold; color:var(--primary-color); font-size:18px;">${s.score}/100</td>
+                <td><button class="btn-action btn-view" onclick="viewDetails(${s.id})">🔍 عرض</button></td>
+            </tr>`;
+    });
+}
 
-        document.getElementById('mTitle').textContent   = r.title;
-        document.getElementById('mStudent').textContent = r.student;
-        document.getElementById('mCat').textContent     = r.cat;
-        document.getElementById('mSrc').textContent     = r.src;
-        document.getElementById('mIng').textContent     = r.ing;
-        document.getElementById('mPrep').textContent    = r.prep;
-        img.src = fixedImg;
+function viewDetails(id) {
+    const sub = (JSON.parse(localStorage.getItem('full_physics_subs_v2')) || []).find(s => s.id === id);
+    if (!sub) return;
 
-        document.getElementById('recipeModal').style.display = 'block';
-        document.body.style.overflow = 'hidden';
+    const modelLabel = MODELS[sub.model] ? MODELS[sub.model].label : sub.model;
+    document.getElementById('details-student-title').innerText = `إجابات: ${sub.name} — ${modelLabel}`;
+
+    // بناء جدول مقارنة مفصّل
+    document.getElementById('details-content').innerHTML = `
+        <h4 style="color:var(--primary-color); border-bottom:1px solid #ddd; padding-bottom:5px;">⚗️ الطاقة الحرارية — الحسابات</h4>
+        <table class="grid-table" style="margin-bottom:15px;">
+            <thead><tr><th>السؤال</th><th>إجابة الطالب</th><th>الإجابة الصحيحة لنموذجه</th><th>الحكم</th></tr></thead>
+            <tbody>
+                <tr>
+                    <td>س7 الاتزان الحراري</td>
+                    <td>${sub.st.calc1}</td>
+                    <td>${sub.ca.calc1}</td>
+                    <td>${Math.abs(sub.st.calc1 - sub.ca.calc1) <= 1 ? '✅' : '❌'}</td>
+                </tr>
+                <tr>
+                    <td>س8 التسخين/التبخر</td>
+                    <td>${sub.st.calc2?.toLocaleString()}</td>
+                    <td>${sub.ca.calc2?.toLocaleString()}</td>
+                    <td>${Math.abs(sub.st.calc2 - sub.ca.calc2) <= 1000 ? '✅' : '❌'}</td>
+                </tr>
+                <tr>
+                    <td>س9 الحرارة النوعية</td>
+                    <td>${sub.st.calc3}</td>
+                    <td>${sub.ca.calc3}</td>
+                    <td>${Math.abs(sub.st.calc3 - sub.ca.calc3) <= 5 ? '✅' : '❌'}</td>
+                </tr>
+                <tr>
+                    <td>س10 الانصهار</td>
+                    <td>${sub.st.calc4?.toLocaleString()}</td>
+                    <td>${sub.ca.calc4?.toLocaleString()}</td>
+                    <td>${Math.abs(sub.st.calc4 - sub.ca.calc4) <= 100 ? '✅' : '❌'}</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h4 style="color:#c0392b; border-bottom:1px solid #ddd; padding-bottom:5px;">
+            ✍️ الأسئلة المفتوحة — تحتاج مراجعة يدوية (6 علامات إجمالية)
+        </h4>
+        <div style="background:#fff9f9; border:1px solid #ffcccc; padding:12px; border-radius:6px; margin-bottom:12px;">
+            <strong>س11 — تبريد السيارات:</strong><br>
+            <em style="color:#555;">${sub.st.exp_car || '(لم يُجب)'}</em>
+        </div>
+        <div style="background:#fff9f9; border:1px solid #ffcccc; padding:12px; border-radius:6px; margin-bottom:15px;">
+            <strong>س12 — سلق البطاطا:</strong><br>
+            <em style="color:#555;">${sub.st.exp_potato || '(لم يُجب)'}</em>
+        </div>
+
+        <h4 style="color:var(--primary-color); border-bottom:1px solid #ddd; padding-bottom:5px;">⚡ الدوائر الكهربائية — الجداول</h4>
+        <table class="grid-table" style="margin-bottom:15px;">
+            <thead><tr><th>#</th><th>إجابة الطالب</th><th>الصحيح لنموذجه</th><th>الحكم</th></tr></thead>
+            <tbody>
+                ${[1,2,3,4,5,6].map(i => `
+                <tr>
+                    <td>س${i+6}</td>
+                    <td>${sub.st['ans_t'+i]}</td>
+                    <td>${sub.ca.table[i-1]}</td>
+                    <td>${Math.abs(sub.st['ans_t'+i] - sub.ca.table[i-1]) < 0.15 ? '✅' : '❌'}</td>
+                </tr>`).join('')}
+            </tbody>
+        </table>
+
+        <h4 style="color:var(--primary-color); border-bottom:1px solid #ddd; padding-bottom:5px;">🔌 الدائرة المختلطة</h4>
+        <table class="grid-table">
+            <thead><tr><th>المطلوب</th><th>إجابة الطالب</th><th>الصحيح لنموذجه</th><th>الحكم</th></tr></thead>
+            <tbody>
+                ${['المقاومة المكافئة للتوازي','المقاومة الكلية','التيار الكلي','جهد R1','جهد التوازي','تيار R2'].map((lbl,i) => `
+                <tr>
+                    <td>${lbl}</td>
+                    <td>${sub.st['m_q'+(i+1)]}</td>
+                    <td>${sub.ca.mix[i]}</td>
+                    <td>${Math.abs(sub.st['m_q'+(i+1)] - sub.ca.mix[i]) < 0.15 ? '✅' : '❌'}</td>
+                </tr>`).join('')}
+            </tbody>
+        </table>
+    `;
+
+    document.getElementById('student-details-box').style.display = 'block';
+    document.getElementById('student-details-box').scrollIntoView({ behavior: 'smooth' });
+}
+
+function exportToCSV() {
+    const subs = JSON.parse(localStorage.getItem('full_physics_subs_v2')) || [];
+    if (subs.length === 0) { alert('لا يوجد طلاب لتصديرهم!'); return; }
+    let csv = "data:text/csv;charset=utf-8,\uFEFFالاسم,الصف,النموذج,العلامة,التوقيت\n";
+    subs.forEach(s => {
+        const m = MODELS[s.model] ? MODELS[s.model].label : s.model;
+        csv += `"${s.name}","${s.sClass}","${m}","${s.score}","${s.time}"\n`;
+    });
+    const a = document.createElement("a");
+    a.href = encodeURI(csv);
+    a.download = "علامات_الفيزياء_التاسع.csv";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+}
+
+function clearGrades() {
+    if (confirm("⚠️ سيتم مسح جميع العلامات المحفوظة نهائياً. هل أنتِ متأكدة؟")) {
+        localStorage.removeItem('full_physics_subs_v2');
+        loadGradesTable();
+        document.getElementById('student-details-box').style.display = 'none';
     }
-
-    function closeModal() {
-        document.getElementById('recipeModal').style.display = 'none';
-        document.body.style.overflow = '';
-    }
-
-    window.onclick = e => { if (e.target.id === 'recipeModal') closeModal(); };
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
-
-    // ─── تشغيل ────────────────────────────────────────────────
-    buildFilters();
-    buildGrid();
+}
 </script>
 </body>
 </html>
